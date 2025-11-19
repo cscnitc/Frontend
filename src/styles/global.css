@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-color: #111111;
+    --text-color: #e0e0e0;
+    --accent-color: #00ff41; /* Terminal green */
+    --link-color: #4af626;
+  }
+
+  body {
+    @apply bg-[#111] text-gray-200 font-mono antialiased leading-relaxed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold text-white mb-4;
+  }
+
+  h1 { @apply text-3xl; }
+  h2 { @apply text-2xl border-b border-gray-800 pb-2 mt-8; }
+  h3 { @apply text-xl mt-6; }
+
+  a {
+    @apply text-[#00ff41] hover:underline decoration-dotted underline-offset-4;
+  }
+
+  pre {
+    @apply bg-gray-900 p-4 rounded-md overflow-x-auto my-4 border border-gray-800;
+  }
+
+  code {
+    @apply bg-gray-800 px-1 py-0.5 rounded text-sm text-pink-400;
+  }
+  
+  pre code {
+    @apply bg-transparent text-inherit p-0;
+  }
+
+  blockquote {
+    @apply border-l-4 border-[#00ff41] pl-4 italic text-gray-400 my-4;
+  }
+}

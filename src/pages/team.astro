@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const teamRaw = await getCollection('team');
+const team = await Promise.all(teamRaw.map(async (member) => {
+    const { Content } = await member.render();
+    return { ...member, Content };
+}));
+
+---
+
+<BaseLayout title="Team | KattangalSec">
+
+	<h1 class="mb-8">/team</h1>
+    
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+        {team.map((member) => (
+            <div class="border border-gray-800 p-6 rounded bg-gray-900/50 hover:border-[#00ff41] transition-colors">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center text-xl font-bold text-gray-500">
+                        {member.data.name.charAt(0)}
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-white m-0 border-none pb-0">{member.data.name}</h2>
+                        <p class="text-[#00ff41] text-sm font-mono">{member.data.role}</p>
+                    </div>
+                </div>
+                <div class="prose prose-invert prose-sm mb-4">
+                    <member.Content />
+                </div>
+                {member.data.social && (
+                    <div class="flex gap-4 text-sm font-mono text-gray-500 border-t border-gray-800 pt-4 mt-4">
+                        {member.data.social.github && (
+                            <a href={member.data.social.github} class="hover:text-white no-underline">GitHub</a>
+                        )}
+                        {member.data.social.twitter && (
+                            <a href={member.data.social.twitter} class="hover:text-white no-underline">Twitter</a>
+                        )}
+                         {member.data.social.website && (
+                            <a href={member.data.social.website} class="hover:text-white no-underline">Web</a>
+                        )}
+                    </div>
+                )}
+            </div>
+        ))}
+    </div>
+</BaseLayout>

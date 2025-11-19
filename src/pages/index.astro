@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+).slice(0, 3);
+
+const events = (await getCollection('events')).filter(e => e.data.status === 'upcoming');
+---
+
+<BaseLayout title="KattangalSec">
+	<section class="mb-16">
+		<h1 class="text-4xl font-bold mb-6 text-[#00ff41]">Empowering Digital Defenders.</h1>
+		<p class="text-xl text-gray-300 leading-relaxed mb-8">
+			The NIT Calicut Cybersecurity Club is dedicated to fostering a community of digital defenders who collaborate, learn, and innovate in the field of cybersecurity.
+		</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="border border-gray-800 p-6 rounded bg-gray-900/30">
+                <h3 class="text-lg font-bold text-white mb-2">Our Mission</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Empower students with hands-on cybersecurity skills, promote ethical hacking, connect with industry experts, and contribute to open-source security while spreading cyber awareness.
+                </p>
+            </div>
+            <div class="border border-gray-800 p-6 rounded bg-gray-900/30">
+                <h3 class="text-lg font-bold text-white mb-2">Our Vision</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    To build a community of passionate ethical hackers, defenders, security enthusiasts, and problem-solvers who work towards digital resilience through learning, collaboration, and problem-solving.
+                </p>
+            </div>
+        </div>
+	</section>
+
+	<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+		<section>
+			<h2 class="text-2xl font-bold mb-6 border-b border-gray-800 pb-2 flex justify-between items-end">
+                <span>Latest Transmissions</span>
+                <a href="/blog" class="text-sm font-normal text-gray-500 hover:text-[#00ff41] no-underline">View all -></a>
+            </h2>
+			<ul class="space-y-6">
+				{posts.map((post) => (
+					<li>
+                        <a href={`/blog/${post.slug}`} class="block group no-underline">
+                            <span class="text-xs text-gray-500 font-mono block mb-1">
+                                {post.data.pubDate.toISOString().split('T')[0]}
+                            </span>
+                            <h3 class="text-lg font-bold text-gray-200 group-hover:text-[#00ff41] transition-colors m-0">
+                                {post.data.title}
+                            </h3>
+                            <p class="text-gray-500 text-sm mt-2 line-clamp-2">
+                                {post.data.description}
+                            </p>
+                        </a>
+					</li>
+				))}
+			</ul>
+		</section>
+
+		<section>
+			<h2 class="text-2xl font-bold mb-6 border-b border-gray-800 pb-2">Upcoming Events</h2>
+            {events.length > 0 ? (
+                <ul class="space-y-6">
+                    {events.map((event) => (
+                        <li class="border border-gray-800 p-4 rounded hover:border-[#00ff41] transition-colors">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-lg font-bold text-white m-0">{event.data.title}</h3>
+                                <span class="bg-gray-800 text-[#00ff41] text-xs px-2 py-1 rounded">
+                                    {event.data.date.toISOString().split('T')[0]}
+                                </span>
+                            </div>
+                            <p class="text-gray-400 text-sm mb-0">
+                                @ {event.data.location}
+                            </p>
+                        </li>
+                    ))}
+                </ul>
+            ) : (
+                <p class="text-gray-500 italic">No upcoming events detected.</p>
+            )}
+		</section>
+	</div>
+</BaseLayout>
